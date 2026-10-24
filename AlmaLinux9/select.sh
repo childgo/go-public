@@ -266,6 +266,10 @@ grep -r "upload_max_filesize" /etc/php.ini
 
 echo -e "\n\n\n"
 
+
+
+rpm -qa 'php*-common' --qf '%{NAME}-%{VERSION}-%{RELEASE}\n'
+
 ;;
 ########################################################
 "Nginx conf Path 12")
