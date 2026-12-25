@@ -201,27 +201,21 @@ echo ""
 ########################################################
 "Tail Nginx access Log 10")
 echo "Select the log monitoring option:"
-options=("All Logs" "Filter for IP 96.78.250.86" "Filter for IP 50.253.239.118" "Quit")
+options=("All Logs" "Filter for Multiple IPs" "Quit")
 
 select opt in "${options[@]}"
 do
     case $opt in
         "All Logs")
-            cmd="tail -f /var/log/nginx/access.log"
-            echo "Executing: $cmd"
-            eval $cmd
+            echo "Monitoring all logs..."
+            tail -f /var/log/nginx/access.log
             break
             ;;
-        "Filter for IP 96.78.250.86")
-            cmd="tail -f /var/log/nginx/access.log | grep --color 96.78.250.86"
-            echo "Executing: $cmd"
-            eval $cmd
-            break
-            ;;
-        "Filter for IP 50.253.239.118")
-            cmd="tail -f /var/log/nginx/access.log | grep --color 50.253.239.118"
-            echo "Executing: $cmd"
-            eval $cmd
+        "Filter for Multiple IPs")
+            echo "Monitoring IPs: 96.78.250.86 and 50.253.239.118"
+            tail -f /var/log/nginx/access.log | grep --line-buffered --color=always -F \
+                -e "96.78.250.86" \
+                -e "50.253.239.118"
             break
             ;;
         "Quit")
@@ -231,7 +225,6 @@ do
         *) echo "Invalid option $REPLY";;
     esac
 done
-
 
 echo ""
 ;;
