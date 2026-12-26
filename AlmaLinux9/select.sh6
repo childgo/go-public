@@ -425,11 +425,12 @@ chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '
 chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '*.ipsetting.alsco')
 chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '*.ratelimit_tempIP_block.alsco')
 
-#this is for AI Rules
+
 
 #this is for AI Rules
-for d in /etc/nginx/conf.d/alsco_data_cookie_and_ip/*/; do [ "$(basename "$d")" = "ALSCO-Setting" ] && continue; mkdir -p "${d}AI_Rules"; f="${d}AI_Rules/ErrorLog_AI_Learn.log"; [ -f "$f" ] || touch "$f"; t="${d}AI_Rules/TrustIP.txt"; [ -f "$t" ] || echo "# trusted IPs: IP 1;" > "$t"; done
-chown nginx $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/*/AI_Rules/ -type f -name 'ErrorLog_AI_Learn.log')
+for d in /etc/nginx/conf.d/alsco_data_cookie_and_ip/*/; do [ "$(basename "$d")" = "ALSCO-Setting" ] && continue; mkdir -p "${d}AI_Rules"; for n in ErrorLog_AI_Learn.log AccessLog_AI_Learn.log; do f="${d}AI_Rules/$n"; [ -f "$f" ] || touch "$f"; done; t="${d}AI_Rules/TrustIP.txt"; [ -f "$t" ] || echo "# trusted IPs: IP 1;" > "$t"; done
+chown nginx $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/*/AI_Rules/ -type f \( -name 'ErrorLog_AI_Learn.log' -o -name 'AccessLog_AI_Learn.log' \))
+
 
 
 
