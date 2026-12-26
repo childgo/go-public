@@ -160,32 +160,22 @@ nginx -t
 ;;
 ########################################################
 "Tail Nginx error Log 9")
-echo "tail -f /var/log/nginx/error.log"
-
-
 echo "Select the error log monitoring option:"
-options=("All Nginx Error Logs" "Filter Logs for IP 50.253.239.118" "Filter Logs for IP 96.78.250.86" "Quit")
+options=("All Nginx Error Logs" "Filter Logs for Multiple IPs" "Quit")
 
 select opt in "${options[@]}"
 do
     case $opt in
         "All Nginx Error Logs")
-            cmd="tail -f /var/log/nginx/alsco_error.log"
-            echo "Executing: $cmd"
-            eval $cmd
+            echo "Monitoring all Nginx error logs..."
+            tail -f /var/log/nginx/alsco_error.log
             break
             ;;
-        
-        "Filter Logs for IP 50.253.239.118")
-            cmd="tail -f /var/log/nginx/alsco_error.log | grep --color 50.253.239.118"
-            echo "Executing: $cmd"
-            eval $cmd
-            break
-            ;;
-        "Filter Logs for IP 96.78.250.86")
-            cmd="tail -f /var/log/nginx/alsco_error.log | grep --color 96.78.250.86"
-            echo "Executing: $cmd"
-            eval $cmd
+        "Filter Logs for Multiple IPs")
+            echo "Monitoring IPs: 50.253.239.118 and 96.78.250.86"
+            tail -f /var/log/nginx/alsco_error.log | grep --line-buffered --color=always -F \
+                -e "50.253.239.118" \
+                -e "96.78.250.86"
             break
             ;;
         "Quit")
@@ -198,6 +188,7 @@ done
 
 echo ""
 ;;
+
 ########################################################
 "Tail Nginx access Log 10")
 echo "Select the log monitoring option:"
