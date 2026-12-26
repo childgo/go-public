@@ -424,6 +424,12 @@ chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '
 chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '*.ip.alsco')
 chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '*.ipsetting.alsco')
 chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name '*.ratelimit_tempIP_block.alsco')
+
+#this is for AI Rules
+for d in /etc/nginx/conf.d/alsco_data_cookie_and_ip/*/; do f="$d/ErrorLog_$(basename "$d")_AI_Learn.log"; [ -f "$f" ] || touch "$f"; done
+chown apache $(find /etc/nginx/conf.d/alsco_data_cookie_and_ip/ -type f  -name 'ErrorLog_*_AI_Learn.log')
+
+
 echo "Finish Write On conf.d......."
 echo "Done"
 echo ""
