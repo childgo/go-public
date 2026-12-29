@@ -173,6 +173,7 @@ do
             ;;
         "Filter Logs for Multiple IPs")
             echo "Monitoring IPs: 50.253.239.118 and 96.78.250.86"
+            echo "tail -f /var/log/nginx/alsco_error.log | grep 50.253.239.118"
             tail -f /var/log/nginx/alsco_error.log | grep --line-buffered --color=always -F \
                 -e "50.253.239.118" \
                 -e "96.78.250.86"
@@ -204,6 +205,9 @@ do
             ;;
         "Filter for Multiple IPs")
             echo "Monitoring IPs: 96.78.250.86 and 50.253.239.118"
+            echo "tail -f /var/log/nginx/access.log | grep 50.253.239.118"
+
+            
             tail -f /var/log/nginx/access.log | grep --line-buffered --color=always -F \
                 -e "96.78.250.86" \
                 -e "50.253.239.118"
